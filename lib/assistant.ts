@@ -3,8 +3,8 @@ import { z } from "zod";
 
 import { findOrder } from "@/lib/orders";
 
-// A plain "provider/model" string goes through the Vercel AI Gateway. A free model, so trying the demo costs nothing.
-export const MODEL = "reflection/beam-free";
+// A plain "provider/model" string goes through the Vercel AI Gateway. A cheap model, so a conversation costs a fraction of a cent.
+export const MODEL = "reflection/beam";
 
 // The policy holds facts a model can't guess, so a right answer shows it read them.
 export const INSTRUCTIONS = `You are the support assistant of the e2e Store, an online shop.

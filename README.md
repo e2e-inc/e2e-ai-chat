@@ -9,7 +9,7 @@ A support chat that answers with a real model through the AI SDK and the Vercel 
 The e2e Store's support assistant answers questions about shipping, returns, and sizes, and looks up orders with a tool:
 
 - **Chat** (`components/chat.tsx`) sends the conversation with the AI SDK's `useChat` and streams the reply in. When a request fails, it shows an error and a retry button.
-- **`POST /api/chat`** (`app/api/chat/route.ts`) calls `reflection/beam-free`, a free model, through the Vercel AI Gateway, with the store's policy and a `lookUpOrder` tool (`lib/assistant.ts`).
+- **`POST /api/chat`** (`app/api/chat/route.ts`) calls `reflection/beam`, a cheap open-weights model, through the Vercel AI Gateway, with the store's policy and a `lookUpOrder` tool (`lib/assistant.ts`).
 - **Order card** (`components/order-card.tsx`) shows what the tool found in a fixed list of orders (`lib/orders.ts`).
 
 There is no database and no history: the conversation lives in the page until you reload. A real model words its answers differently on every run, which is why Vercel's [Chatbot template](https://chatbot.ai-sdk.dev/docs/customization/testing) tests with mock models. These tests call the real one and judge what each reply means.
@@ -45,7 +45,7 @@ The chat's model and the e2e agent both go through the Vercel AI Gateway. Create
 
 Or link a Vercel project and run `vercel env pull .env.local`, which writes a `VERCEL_OIDC_TOKEN` that lasts 12 hours.
 
-The chat runs on `reflection/beam-free`, a free model, so trying it costs nothing. The e2e agent's model isn't free: the AI Gateway charges the provider's list price, and its free monthly credit covers only [some models](https://vercel.com/ai-gateway/models?freeTier=true).
+The chat runs on `reflection/beam`, a cheap model, so a conversation costs a fraction of a cent. The AI Gateway charges the provider's list price, and its free monthly credit covers only [some models](https://vercel.com/ai-gateway/models?freeTier=true).
 
 ## End-to-end tests
 
